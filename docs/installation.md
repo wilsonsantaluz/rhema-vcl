@@ -49,4 +49,4 @@ Delphi 13 Win32 compilation, executable tests and isolated-profile IDE acceptanc
 
 ## Source archive
 
-After committing source changes, `powershell -NoProfile -File scripts/package-source.ps1` creates `build\rhema-vcl-0.1.0-source.zip` from tracked Git contents only. It does not create a tag or publish a release. Obtain/review the external dependencies separately; their sources and proprietary Delphi files are excluded. Ownership/licensing review remains required before public distribution.
+After committing source changes, `powershell -NoProfile -File scripts/package-source.ps1` creates `build\rhema-vcl-0.1.0-source.zip` from tracked Git contents only. It does not create a tag or publish a release. Obtain/review the external dependencies separately; their sources and proprietary Delphi files are excluded. The library is MIT licensed; external dependencies retain their own licenses.
