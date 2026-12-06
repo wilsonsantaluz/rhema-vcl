@@ -10,7 +10,7 @@ $out = Join-Path $root 'build\icons'
 $tool = Join-Path $out 'tool'
 New-Item -ItemType Directory -Force $tool | Out-Null
 $toolsDir = Join-Path $root 'tools'
-& cmd.exe /d /s /c "call \`"$rsvars\`" && cd /d \`"$toolsDir\`" && dcc32 -B -Q -NS\`"System;System.Win;Winapi;Vcl\`" -U\`"$DelphiRoot\lib\win32\release\`" -E\`"$tool\`" -N0\`"$tool\`" IconRasterizer.dpr"
+& cmd.exe /d /s /c "call `"$rsvars`" && cd /d `"$toolsDir`" && dcc32 -B -Q -NS`"System;System.Win;Winapi;Vcl`" -U`"$DelphiRoot\lib\win32\release`" -E`"$tool`" -N0`"$tool`" IconRasterizer.dpr"
 if ($LASTEXITCODE -ne 0) { throw 'Compile rasterizer failed' }
 Copy-Item (Join-Path $DelphiRoot 'Redist\win32\sk4d.dll') (Join-Path $tool 'sk4d.dll') -Force
 & (Join-Path $tool 'IconRasterizer.exe') (Join-Path $out 'svg') (Join-Path $out 'png')

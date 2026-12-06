@@ -71,6 +71,8 @@ end;
 
 Use the Delphi `TStyleManager` to select an installed light/dark style. Controls calculate colors through `TRhemTheme.Tokens`. The initial reference palette is fixed; an end-user custom palette editor is not yet available.
 
+The original binary icon resource is included byte-for-byte; regeneration is optional.
+
 ## Layout
 
 - `source/` reusable Pascal VCL units and paired Dialog DFM
