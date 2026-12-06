@@ -9,4 +9,4 @@
 - Added original Tool Palette badges and preserved existing property editors and runtime icon masks.
 - Reworked installation for isolated outputs and named IDE profiles; added bounded uninstall and source packaging scripts.
 - Verified installation/reinstallation/uninstall and a new VCL application's Designer/build/run in an isolated Delphi 13 profile.
-- Updated English/Portuguese guidance, examples and evidence. Boss and Community Edition remain unverified; ownership/licensing review precedes publication.
+- Updated English/Portuguese guidance, examples and evidence. Boss and Community Edition remain unverified; neither is a release requirement. MIT licensing authorized by Wilson Luz - WS Informatica.
