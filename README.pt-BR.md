@@ -1,5 +1,7 @@
 ﻿# Rhema VCL Components
 
+![Rhema VCL](assets/brand/banner.svg)
+
 **Componentes modernos. Delphi nativo.** Versão candidata de fontes **0.1.0**, para Delphi 13 Florence, VCL e Win32. Não depende de banco, APIs ou regras de negócio. Virtual TreeView V8.5 é uma dependência externa, fixada pelo lockfile e mantida sob sua própria licença.
 
 [English](README.md) · [Instalação](docs/installation.md) · [Exemplos](docs/examples.md)
@@ -57,4 +59,4 @@ A galeria interativa separada usa PAS/DFM e controller com dados fictícios. A f
 
 Boss não foi encontrado no host: aquisição de fontes e esquema de `boss.json` não estão verificados. Boss não foi comprovado como instalador de componentes da IDE. Community Edition também não foi instalada/testada; nenhuma compatibilidade é declarada.
 
-Fontes em `source/`, packages/projetos em `packages/`, demos em `samples/`, testes DUnitX em `tests/`, scripts em `scripts/` e recursos de paleta em `resources/`. Não há publicação de binários, tag ou release. A revisão de titularidade/licenciamento de fontes e ícones continua necessária antes da distribuição pública; nenhuma licença de uso foi concedida até o momento. A visibilidade pública do Git não concede, por si só, autorização para redistribuição.
+Fontes em `source/`, packages/projetos em `packages/`, demos em `samples/`, testes DUnitX em `tests/`, scripts em `scripts/` e recursos de paleta em `resources/`. Não há publicação de binários, tag ou release. Distribuído sob a [licença MIT](LICENSE), copyright (c) 2026 Wilson Luz - WS Informatica. Virtual TreeView mantém sua licença independente. Contribuições são bem-vindas.
