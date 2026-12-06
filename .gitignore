@@ -1,0 +1,14 @@
+build/
+*.dcu
+*.dcp
+*.bpl
+*.exe
+*.dll
+*.map
+*.local
+*.identcache
+__history/
+*.~*
+*.stat
+*.bak
+*.log

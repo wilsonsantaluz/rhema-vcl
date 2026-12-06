@@ -1,0 +1,47 @@
+package RhemaVCLR;
+
+// Pacote de runtime dos componentes visuais do Rhema VCL.
+// Compilado e instalado por scripts\prepare-components.ps1 (requer Virtual TreeView V8.5).
+
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS OFF}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO OFF}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DESCRIPTION 'Rhema VCL - componentes visuais (runtime)'}
+{$LIBSUFFIX AUTO}
+{$RUNONLY}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl,
+  vclx,
+  vclwinx,
+  vclimg,
+  VirtualTreesR;
+
+contains
+  RhemaVCL.Theme in '..\source\RhemaVCL.Theme.pas',
+  RhemaVCL.Controls in '..\source\RhemaVCL.Controls.pas',
+  RhemaVCL.Dialog in '..\source\RhemaVCL.Dialog.pas' {RhemDialogForm},
+  RhemaVCL.ImagePicker in '..\source\RhemaVCL.ImagePicker.pas',
+  RhemaVCL.DataGrid in '..\source\RhemaVCL.DataGrid.pas';
+
+end.
