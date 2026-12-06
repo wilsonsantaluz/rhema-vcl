@@ -2,7 +2,7 @@
 
 ![Rhema VCL](assets/brand/banner.svg)
 
-**Componentes modernos. Delphi nativo.** Versão candidata de fontes **0.1.0**, para Delphi 13 Florence, VCL e Win32. Não depende de banco, APIs ou regras de negócio. Virtual TreeView V8.5 é uma dependência externa, fixada pelo lockfile e mantida sob sua própria licença.
+**Componentes modernos. Delphi nativo.** Versão de fontes **0.1.1**, para Delphi 13 Florence, VCL e Win32. Não depende de banco, APIs ou regras de negócio. Virtual TreeView V8.5 é uma dependência externa, fixada pelo lockfile e mantida sob sua própria licença.
 
 [English](README.md) · [Instalação](docs/installation.md) · [Exemplos](docs/examples.md)
 

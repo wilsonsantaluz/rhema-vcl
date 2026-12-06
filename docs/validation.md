@@ -1,4 +1,4 @@
-﻿# Validation record — 0.1.0 source candidate
+﻿# Validation record — 0.1.1 source release
 
 Validation date: **2026-12-05**, Windows, Delphi 13 Florence / Studio 37.0, VCL, Win32. No claim is made for other compiler versions, Win64 or Community Edition.
 
@@ -35,6 +35,27 @@ Compiler hints remain: unused private SelectColumn and one unused gallery local 
 These are real Windows/VCL captures, not generated mockups. Native combo/check controls still use the active Windows/VCL style; tmDark controls Rhema tokens, not the entire Windows desktop. The grid CSV in server mode contains loaded rows only. Simulated server work is synchronous and makes no network requests. ImagePicker file interaction, every property editor action and every DPI/style combination have not been exhaustively exercised.
 
 Local machine-readable results: `build/test-results.xml`, `build/demo-smoke.txt`, `build/environment.json`. Local binaries and dependency sources are ignored, not published. Original runtime Icons.res SHA256 remains `e20fe123860707dcf92789fa4e79ecde497abfe1111755dce024695f918528c8`.
+
+## Project-file correction (2026-12-06)
+
+The five owned `.dproj` files (`packages\RhemaVCLD.dproj`, `packages\RhemaVCLR.dproj`, both sample galleries and `tests\RhemaVCL.Tests.dproj`) declared `<ProjectVersion>20.3</ProjectVersion>` and used a minimal hand-written MSBuild shape without the native `ProjectExtensions`/`BorlandProject` block or `BuildConfiguration` entries. The installed Delphi 13 Florence (Studio 37.0) writes 20.4 and expects that native shape; saving such a project while the IDE prepares a build raises an access violation in `Xml.XMLIniFile.FindXmlNodeOrAdd` (`xmlrtl370.bpl`).
+
+All five were rewritten in the IDE-native form, preserving every setting (GUIDs, AppType, `GenDll`/`GenPackage`/`DllSuffix`, `DesignOnlyPackage` for the design package, namespaces, search paths, DCU/BPL/DCP/EXE outputs, `DCC_UsePackage`, debug/release defines) and declaring 20.4. Third-party projects under `build\deps\Virtual-TreeView` were not touched.
+
+Verified on this host with headless commands only:
+
+| Check | Actual result |
+|---|---|
+| XML parse of all five files; `ProjectVersion` = 20.4; `Borland.ProjectType` present | Passed; every `DCCReference` path resolves on disk |
+| `python scripts/validate.py fast` (static checks + Theme tests) | PASS; tests compiled with compiler 37.0 and ran: 2 passed, 0 failed |
+| `scripts\build.ps1 -Target Gallery` | Compiled successfully (compiler 37.0; only pre-existing hints) |
+| `scripts\build.ps1 -Target Demo` | Compiled successfully (compiler 37.0; only pre-existing hints) |
+| `msbuild packages\RhemaVCLR.dproj /t:Build /p:Config=Release /p:Platform=Win32` | Compiled successfully; `RhemaVCLR370.bpl` and `RhemaVCLR.dcp` regenerated |
+| `msbuild packages\RhemaVCLD.dproj ...` | Compiled successfully; `RhemaVCLD370.bpl` and `RhemaVCLD.dcp` regenerated |
+
+No IDE interaction was performed and no package was registered by this correction; the Compile All path in the IDE and Designer behaviour still require the owner's manual confirmation.
+
+Release: `v0.1.1` is a source patch over `v0.1.0`. Only the five project files and documentation changed; no unit, DFM or public API changed, so the 0.1.0 automated and runtime evidence (16 regression tests, targeted theme tests, galleries, IDE installation in the alternate profile) still applies to the source tree.
 
 ## Installation scope and remaining release gates
 

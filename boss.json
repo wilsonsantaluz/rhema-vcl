@@ -1,7 +1,7 @@
 {
   "name": "rhema-vcl",
   "title": "Rhema VCL Components",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Theme-aware Delphi VCL component library",
   "homepage": "https://github.com/wilsonsantaluz/rhema-vcl",
   "author": "Wilson Luz",

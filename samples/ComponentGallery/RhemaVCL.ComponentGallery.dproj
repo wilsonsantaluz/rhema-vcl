@@ -1,22 +1,109 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <PropertyGroup>
-    <ProjectGuid>{806B5581-89F1-4F3D-879A-1327B80B5F2F}</ProjectGuid>
-    <ProjectVersion>20.3</ProjectVersion><FrameworkType>VCL</FrameworkType>
-    <MainSource>RhemaVCL.ComponentGallery.dpr</MainSource><AppType>Console</AppType>
-    <Config Condition="'$(Config)'==''">Release</Config>
-    <Platform Condition="'$(Platform)'==''">Win32</Platform>
-    <Base>true</Base><TargetedPlatforms>1</TargetedPlatforms>
-    <DCC_Namespace>System;System.Win;Winapi;Vcl;Vcl.Imaging;Data;Xml</DCC_Namespace>
-    <DCC_UnitSearchPath>..\..\source;..\..\build\Win32\dcu;..\..\build\Win32\dcp;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
-    <DCC_DcuOutput>..\..\build\Win32\dcu</DCC_DcuOutput>
-    <DCC_BplOutput>..\..\build\Win32\bpl</DCC_BplOutput>
-    <DCC_DcpOutput>..\..\build\Win32\dcp</DCC_DcpOutput>
-    <DCC_ExeOutput>..\..\build\Win32\bin</DCC_ExeOutput>
-    <DCC_DebugInformation>0</DCC_DebugInformation>
-    <DCC_UsePackage>rtl;vcl;vclx;vclwinx;vclimg;VirtualTreesR;RhemaVCLR</DCC_UsePackage>
-  </PropertyGroup>
-  <ItemGroup><DelphiCompile Include="$(MainSource)"><MainSource>MainSource</MainSource></DelphiCompile>
-    <BuildConfiguration Include="Release"><Key>Base</Key></BuildConfiguration>
-  </ItemGroup>
-  <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" />
+    <PropertyGroup>
+        <ProjectGuid>{806B5581-89F1-4F3D-879A-1327B80B5F2F}</ProjectGuid>
+        <ProjectVersion>20.4</ProjectVersion>
+        <FrameworkType>VCL</FrameworkType>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Release</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <ProjectName Condition="'$(ProjectName)'==''">RhemaVCL.ComponentGallery</ProjectName>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Console</AppType>
+        <MainSource>RhemaVCL.ComponentGallery.dpr</MainSource>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_1)'=='true') or '$(Cfg_1_Win32)'!=''">
+        <Cfg_1_Win32>true</Cfg_1_Win32>
+        <CfgParent>Cfg_1</CfgParent>
+        <Cfg_1>true</Cfg_1>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+        <Cfg_2>true</Cfg_2>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_2)'=='true') or '$(Cfg_2_Win32)'!=''">
+        <Cfg_2_Win32>true</Cfg_2_Win32>
+        <CfgParent>Cfg_2</CfgParent>
+        <Cfg_2>true</Cfg_2>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <DCC_Namespace>System;System.Win;Winapi;Vcl;Vcl.Imaging;Data;Xml;$(DCC_Namespace)</DCC_Namespace>
+        <DCC_UnitSearchPath>..\..\source;..\..\build\Win32\dcu;..\..\build\Win32\dcp;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_DcuOutput>..\..\build\Win32\dcu</DCC_DcuOutput>
+        <DCC_BplOutput>..\..\build\Win32\bpl</DCC_BplOutput>
+        <DCC_DcpOutput>..\..\build\Win32\dcp</DCC_DcpOutput>
+        <DCC_ExeOutput>..\..\build\Win32\bin</DCC_ExeOutput>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+        <DCC_UsePackage>rtl;vcl;vclx;vclwinx;vclimg;VirtualTreesR;RhemaVCLR</DCC_UsePackage>
+        <SanitizedProjectName>RhemaVCL.ComponentGallery</SanitizedProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1)'!=''">
+        <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+        <DCC_DebugDCUs>true</DCC_DebugDCUs>
+        <DCC_Optimize>false</DCC_Optimize>
+        <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
+        <DCC_DebugInfoInExe>true</DCC_DebugInfoInExe>
+        <DCC_RemoteDebug>true</DCC_RemoteDebug>
+        <DCC_IntegerOverflowCheck>true</DCC_IntegerOverflowCheck>
+        <DCC_RangeChecking>true</DCC_RangeChecking>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2)'!=''">
+        <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
+        <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+        <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="..\..\source\RhemaVCL.Theme.pas"/>
+        <DCCReference Include="..\..\source\RhemaVCL.Controls.pas"/>
+        <DCCReference Include="..\..\source\RhemaVCL.ImagePicker.pas"/>
+        <DCCReference Include="..\..\source\RhemaVCL.DataGrid.pas"/>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Release">
+            <Key>Cfg_2</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>Application</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">RhemaVCL.ComponentGallery.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="Win32">True</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+    <Import Project="$(MSBuildProjectName).deployproj" Condition="Exists('$(MSBuildProjectName).deployproj')"/>
 </Project>
