@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## 0.1.2 — ComponentGallery toolbar behaviour (2026-12-06)
+
+- Wired the four icon buttons of `samples\ComponentGallery` to the real `TRhemDataGrid` actions instead of leaving them inert: `download` → `ExportWithDialog`, `columns` → `ShowColumnChooser`, `filter` → `ShowFilterPanel` and `refresh` → reload the sample JSON rows via `SetRows`.
+- The gallery now demonstrates the same per-column filter panel, column chooser, CSV export and refresh behaviour already shown by `InteractiveGallery`.
+- Sample-only change: no source unit, package, DFM or public API changed. The library still compiles headlessly on Delphi 13 Florence / Studio 37.0.
+
 ## 0.1.1 — project-file compatibility fix (2026-12-06)
 
 - Rewrote all five owned `.dproj` files (`packages\RhemaVCLR.dproj`, `packages\RhemaVCLD.dproj`, both sample galleries and `tests\RhemaVCL.Tests.dproj`) to the IDE-native Delphi 13 shape with `<ProjectVersion>20.4</ProjectVersion>`, `BuildConfiguration` entries and the `ProjectExtensions`/`BorlandProject` block, preserving every GUID, name, search path, namespace, output folder, `DCC_UsePackage` and package setting.

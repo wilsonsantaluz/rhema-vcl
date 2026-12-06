@@ -39,7 +39,7 @@ Close Delphi first. The manifest limits removal to the RhemaVCLD registration ow
 
 ## Boss and compatibility
 
-`boss.json` declares source version 0.1.1. No installed Boss executable was available, so its schema and source acquisition commands are **unverified**; no Boss installation command is advertised as tested. Virtual TreeView is resolved by the lockfile installer, not by the empty Boss dependencies object. Source acquisition, package compilation and IDE design-time registration are distinct operations.
+`boss.json` declares source version 0.1.2. No installed Boss executable was available, so its schema and source acquisition commands are **unverified**; no Boss installation command is advertised as tested. Virtual TreeView is resolved by the lockfile installer, not by the empty Boss dependencies object. Source acquisition, package compilation and IDE design-time registration are distinct operations.
 
 Delphi 13 Win32 compilation, executable tests and isolated-profile IDE acceptance were verified. Community Edition was not installed or tested; check the edition's package/toolchain capabilities and applicable Embarcadero terms before using it. No claim of CE compatibility is made.
 
@@ -49,4 +49,4 @@ Delphi 13 Win32 compilation, executable tests and isolated-profile IDE acceptanc
 
 ## Source archive
 
-After committing source changes, `powershell -NoProfile -File scripts/package-source.ps1` creates `build\rhema-vcl-0.1.1-source.zip` from tracked Git contents only. It does not create a tag or publish a release. Obtain/review the external dependencies separately; their sources and proprietary Delphi files are excluded. The library is MIT licensed; external dependencies retain their own licenses.
+After committing source changes, `powershell -NoProfile -File scripts/package-source.ps1` creates `build\rhema-vcl-0.1.2-source.zip` from tracked Git contents only. It does not create a tag or publish a release. Obtain/review the external dependencies separately; their sources and proprietary Delphi files are excluded. The library is MIT licensed; external dependencies retain their own licenses.

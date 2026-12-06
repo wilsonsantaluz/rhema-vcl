@@ -1,4 +1,4 @@
-﻿# Validation record — 0.1.1 source release
+﻿# Validation record — 0.1.2 source release
 
 Validation date: **2026-12-05**, Windows, Delphi 13 Florence / Studio 37.0, VCL, Win32. No claim is made for other compiler versions, Win64 or Community Edition.
 
@@ -56,6 +56,19 @@ Verified on this host with headless commands only:
 No IDE interaction was performed and no package was registered by this correction; the Compile All path in the IDE and Designer behaviour still require the owner's manual confirmation.
 
 Release: `v0.1.1` is a source patch over `v0.1.0`. Only the five project files and documentation changed; no unit, DFM or public API changed, so the 0.1.0 automated and runtime evidence (16 regression tests, targeted theme tests, galleries, IDE installation in the alternate profile) still applies to the source tree.
+
+## ComponentGallery toolbar wiring (2026-12-06)
+
+`v0.1.2` is a sample-only patch over `v0.1.1`. `samples\ComponentGallery` previously created the four toolbar icon buttons (`download`, `columns`, `filter`, `refresh`) without any `OnClick` handler, so the gallery could not show the grid's filter panel, column chooser or export even though the components support them.
+
+The buttons now call the real published operations through a small `TGalleryActions` helper: `ShowFilterPanel` (per-column filter popup), `ShowColumnChooser`, `ExportWithDialog` (CSV) and `SetRows` with the sample JSON again for refresh. No source unit, package, DFM or public API changed.
+
+| Check | Actual result |
+|---|---|
+| `scripts\build.ps1 -Target Gallery` (headless, Delphi 13 / compiler 37.0) | Compiled successfully; only the pre-existing `SelectColumn` and unused-local hints |
+| Behaviour verification | Not performed automatically: opening the gallery is GUI interaction, so the visual/manual review remains with the owner |
+
+Release: `v0.1.2` requires no change to consumers; it demonstrates behaviour of the unchanged 0.1.0/0.1.1 components.
 
 ## Installation scope and remaining release gates
 

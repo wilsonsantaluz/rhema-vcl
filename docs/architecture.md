@@ -8,4 +8,4 @@
 
 The original ComponentGallery remains a capture utility. InteractiveGallery is a separate DFM-based application; Gallery.Controller owns fictional JSON and simulates server-side processing with a separate grid model. Source-only sample builds do not require IDE registration. No food-system files are changed or required.
 
-The build tree and dependency checkout are ignored by Git. Lockfiles, build scripts, source resources, tests and documentation form the 0.1.1 source distribution. The library is MIT licensed; IDE acceptance was recorded for the isolated Delphi 13 profile (see [validation](validation.md)); there is no automatic tag, upload or binary publication.
+The build tree and dependency checkout are ignored by Git. Lockfiles, build scripts, source resources, tests and documentation form the 0.1.2 source distribution. The library is MIT licensed; IDE acceptance was recorded for the isolated Delphi 13 profile (see [validation](validation.md)); there is no automatic tag, upload or binary publication.

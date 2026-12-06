@@ -8,7 +8,7 @@
 
 Theme-aware Delphi 13 VCL component library, extracted from the UI infrastructure of a real desktop application. Includes designer-ready published controls, runtime/design-time packages, Virtual TreeView data grid, theme tokens, image picker, and component gallery.
 
-> **0.1.1 source release:** Delphi 13 Win32 package compilation and automated validation are recorded in [validation](docs/validation.md). This patch release corrects the project files to the native Delphi 13 shape (`ProjectVersion 20.4`), removing the IDE access violation when saving before Compile All. IDE registration, palette placement, a fresh VCL application and uninstall were verified in an isolated IDE profile. The primary profile and other Delphi editions are outside that verification. No binary release is published.
+> **0.1.2 source release:** Delphi 13 Win32 package compilation and automated validation are recorded in [validation](docs/validation.md). This patch wires the ComponentGallery toolbar to the real grid actions — filter panel, column chooser, CSV export and refresh — matching the behaviour already shown in the InteractiveGallery. IDE registration, palette placement, a fresh VCL application and uninstall were verified in an isolated IDE profile; the primary profile and other Delphi editions are outside that verification. No binary release is published.
 
 [Português (Brasil)](README.pt-BR.md) · [Installation](docs/installation.md) · [Examples](docs/examples.md) · [Validation](docs/validation.md)
 

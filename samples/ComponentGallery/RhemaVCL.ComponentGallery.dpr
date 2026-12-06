@@ -29,6 +29,65 @@ begin
   Result.Alignment := AAlign;
 end;
 
+const
+  // Dados fictícios recarregados pelo botão "refresh" da barra de ferramentas.
+  DemoRowsJson =
+    '[{"id":"1","name":"Salão principal","code":"AMB-001","tables":24,"ticket_cents":8750,"updated_at":"2026-11-20T15:00:00Z","active":true},' +
+    '{"id":"2","name":"Praça de alimentação","code":"AMB-002","tables":18,"ticket_cents":4590,"updated_at":"2026-11-18T12:00:00Z","active":true},' +
+    '{"id":"3","name":"Varanda externa","code":"AMB-003","tables":12,"ticket_cents":6120,"updated_at":"2026-11-02T18:30:00Z","active":true},' +
+    '{"id":"4","name":"Espaço VIP","code":"AMB-004","tables":8,"ticket_cents":15800,"updated_at":"2026-10-28T21:10:00Z","active":true},' +
+    '{"id":"5","name":"Salão de eventos","code":"AMB-005","tables":16,"ticket_cents":null,"updated_at":"2026-09-12T10:00:00Z","active":false}]';
+
+type
+  // A barra de ferramentas é montada em código; os cliques ficam neste objeto para
+  // demonstrar as ações reais do grid (filtro, colunas, exportação e recarga).
+  TGalleryActions = class
+  strict private
+    FGrid: TRhemDataGrid;
+  public
+    constructor Create(const AGrid: TRhemDataGrid);
+    procedure FilterClick(Sender: TObject);
+    procedure ColumnsClick(Sender: TObject);
+    procedure ExportClick(Sender: TObject);
+    procedure RefreshClick(Sender: TObject);
+  end;
+
+var
+  Actions: TGalleryActions;
+  ToolButtons: array[0..3] of TRhemButton;
+
+constructor TGalleryActions.Create(const AGrid: TRhemDataGrid);
+begin
+  inherited Create;
+  FGrid := AGrid;
+end;
+
+procedure TGalleryActions.FilterClick(Sender: TObject);
+begin
+  FGrid.ShowFilterPanel(Sender as TControl);
+end;
+
+procedure TGalleryActions.ColumnsClick(Sender: TObject);
+begin
+  FGrid.ShowColumnChooser(Sender as TControl);
+end;
+
+procedure TGalleryActions.ExportClick(Sender: TObject);
+begin
+  FGrid.ExportWithDialog;
+end;
+
+procedure TGalleryActions.RefreshClick(Sender: TObject);
+var Rows: TJSONArray;
+begin
+  Rows := TJSONObject.ParseJSONValue(DemoRowsJson) as TJSONArray;
+  try
+    FGrid.SetRows(Rows);
+  finally
+    Rows.Free;
+  end;
+end;
+
 procedure Capture(const AForm: TForm; const AFile: string);
 var Bitmap: TBitmap; Png: TPngImage; DC: HDC;
 begin
@@ -122,6 +181,7 @@ begin
     Button := TRhemButton.Create(Form); Button.Parent := Toolbar; Button.Align := alRight; Button.IconOnly := True;
     Button.IconName := Names[I]; Button.Caption := Names[I]; Button.Width := 36; Button.AlignWithMargins := True;
     Button.Margins.SetBounds(8, 0, 0, 0);
+    ToolButtons[I] := Button;
   end;
   Button := TRhemButton.Create(Form); Button.Parent := Toolbar; Button.Align := alRight; Button.Kind := bkPrimary;
   Button.Caption := 'Novo ambiente'; Button.IconName := 'plus'; Button.Width := 150; Button.AlignWithMargins := True;
@@ -130,6 +190,11 @@ begin
   Pager := TRhemPagination.Create(Form); Pager.Parent := Card; Pager.Align := alBottom; Pager.Height := 48;
   Grid := TRhemDataGrid.Create(Form); Grid.Parent := Card; Grid.Align := alClient;
   Grid.SearchBox := Search; Grid.Pagination := Pager; Grid.StatusTabs := Status; Grid.MultiSelect := True;
+  Actions := TGalleryActions.Create(Grid);
+  ToolButtons[0].OnClick := Actions.ExportClick;
+  ToolButtons[1].OnClick := Actions.ColumnsClick;
+  ToolButtons[2].OnClick := Actions.FilterClick;
+  ToolButtons[3].OnClick := Actions.RefreshClick;
   Menu := TPopupMenu.Create(Form); Menu.Items.Add(NewItem('Editar', 0, False, True, nil, 0, 'MenuEdit'));
   Grid.RowActions := Menu;
   Column := AddColumn(Grid, '', '', ckSelect, 48);
@@ -143,12 +208,7 @@ begin
   Grid.Header.Options := Grid.Header.Options + [hoAutoResize];
   if ParamStr(4) = 'search' then Search.Text := 'Sal';
   Arg := ParamStr(4);
-  Rows := TJSONObject.ParseJSONValue(
-    '[{"id":"1","name":"Salão principal","code":"AMB-001","tables":24,"ticket_cents":8750,"updated_at":"2026-11-20T15:00:00Z","active":true},' +
-    '{"id":"2","name":"Praça de alimentação","code":"AMB-002","tables":18,"ticket_cents":4590,"updated_at":"2026-11-18T12:00:00Z","active":true},' +
-    '{"id":"3","name":"Varanda externa","code":"AMB-003","tables":12,"ticket_cents":6120,"updated_at":"2026-11-02T18:30:00Z","active":true},' +
-    '{"id":"4","name":"Espaço VIP","code":"AMB-004","tables":8,"ticket_cents":15800,"updated_at":"2026-10-28T21:10:00Z","active":true},' +
-    '{"id":"5","name":"Salão de eventos","code":"AMB-005","tables":16,"ticket_cents":null,"updated_at":"2026-09-12T10:00:00Z","active":false}]') as TJSONArray;
+  Rows := TJSONObject.ParseJSONValue(DemoRowsJson) as TJSONArray;
   try
     if Arg <> 'empty' then Grid.SetRows(Rows);
   finally
@@ -164,6 +224,7 @@ begin
   Grid.SelectById('2');
   for I := 1 to 20 do begin Application.ProcessMessages; Sleep(40); end;
   Capture(Form, ParamStr(3));
+  Actions.Free;
   WriteLn('ok ', ParamStr(3));
   except
     on E: Exception do begin WriteLn(ErrOutput, E.ClassName, ': ', E.Message); ExitCode := 1; end;
