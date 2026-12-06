@@ -1,5 +1,9 @@
 # Rhema VCL Components
 
+![Rhema VCL](assets/brand/banner.svg)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Modern components. Native Delphi.**
 
 Theme-aware Delphi 13 VCL component library, extracted from the UI infrastructure of a real desktop application. Includes designer-ready published controls, runtime/design-time packages, Virtual TreeView data grid, theme tokens, image picker, and component gallery.
@@ -129,6 +133,6 @@ A source-package `boss.json` is included, but Boss integration **has not been ve
 
 ## Licensing
 
-Original source ownership and icon redistribution must be confirmed before publishing the library as an officially licensed release. Virtual TreeView is not vendored. No source license has been granted yet; public repository visibility alone does not grant permission to redistribute or modify the library.
+Distributed under the [MIT License](LICENSE), copyright (c) 2026 Wilson Luz - WS Informatica. Virtual TreeView retains its own license. Contributions are welcome.
 
 See [provenance](docs/origin.md) and [contributing](CONTRIBUTING.md).
