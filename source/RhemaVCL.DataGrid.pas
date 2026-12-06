@@ -1,4 +1,4 @@
-unit RhemaVCL.DataGrid;
+﻿unit RhemaVCL.DataGrid;
 
 // TRhemDataGrid: listagem moderna (referência MUI DataGrid) baseada no TVirtualDrawTree
 // do Virtual TreeView (MPL 1.1/LGPL 2.1, JAM Software).

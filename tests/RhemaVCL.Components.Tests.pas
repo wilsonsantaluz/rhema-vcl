@@ -1,4 +1,4 @@
-unit RhemaVCL.Components.Tests;
+﻿unit RhemaVCL.Components.Tests;
 
 // Testes dos componentes visuais Rhema VCL: modelo do grid (pesquisa, situação,
 // filtros, ordenação, paginação e modo servidor), formatação, grid real (nós, seleção e
@@ -27,6 +27,9 @@ type
     [Test] procedure ImagePreparationRejectsInvalidInput;
     [Test] procedure ProductTokensFollowApprovedPalette;
     [Test] procedure IconLibraryIsEmbedded;
+    [Test] [Category('Theme')] procedure ThemeSwitchAndCustomTokens;
+    [Test] [Category('Theme')] procedure AllPalettesHaveSemanticTokens;
+    [Test] procedure DesignerPropertiesRoundTrip;
   end;
   {$M-}
 
@@ -336,6 +339,62 @@ begin
   for Name in ['plus', 'edit', 'save', 'x', 'trash', 'ban', 'search', 'filter', 'refresh', 'download', 'columns',
     'sort', 'image', 'image-off', 'upload', 'arrow-left', 'arrow-right'] do
     Assert.IsTrue(TRhemIcons.Exists(Name), Name);
+end;
+
+procedure TComponentTests.ThemeSwitchAndCustomTokens;
+var Form: TForm; Card: TRhemCard; Custom: TRhemTokens;
+begin
+  Form := TForm.Create(nil);
+  try
+    Card := TRhemCard.Create(Form); Card.Parent := Form;
+    TRhemTheme.Configure(tmDark, rpOceanBlue);
+    Assert.IsTrue(TRhemTheme.Tokens.Dark);
+    Assert.AreEqual(Integer(TRhemTheme.Tokens.Surface), Integer(Card.SurfaceColor));
+    TRhemTheme.Configure(tmLight, rpSageGreen);
+    Assert.IsFalse(TRhemTheme.Tokens.Dark);
+    Custom := TRhemTheme.Tokens;
+    Custom.Accent := clFuchsia;
+    TRhemTheme.ApplyCustom(Custom);
+    TRhemTheme.Invalidate;
+    Assert.AreEqual(Integer(clFuchsia), Integer(TRhemTheme.Tokens.Accent));
+    Assert.AreEqual(Integer(Custom.Surface), Integer(Card.SurfaceColor));
+  finally
+    Form.Free;
+    TRhemTheme.Configure(tmVclStyle, rpRhemaTeal);
+  end;
+end;
+
+procedure TComponentTests.AllPalettesHaveSemanticTokens;
+var Palette: TRhemPalette; Light, Dark: TRhemTokens;
+begin
+  for Palette := Low(TRhemPalette) to High(TRhemPalette) do
+  begin
+    Light := TRhemTheme.PaletteTokens(Palette, False);
+    Dark := TRhemTheme.PaletteTokens(Palette, True);
+    Assert.IsFalse(Light.Dark); Assert.IsTrue(Dark.Dark);
+    Assert.IsTrue(RhemLuminance(Light.Text) < RhemLuminance(Light.Surface));
+    Assert.IsTrue(RhemLuminance(Dark.Text) > RhemLuminance(Dark.Surface));
+    Assert.AreEqual(Integer(Light.Accent), Integer(Light.FocusRing));
+    Assert.AreEqual(Integer(Dark.Accent), Integer(Dark.FocusRing));
+  end;
+end;
+
+procedure TComponentTests.DesignerPropertiesRoundTrip;
+var Stream: TMemoryStream; Original, Restored: TRhemButton;
+begin
+  System.Classes.RegisterClass(TRhemButton);
+  Stream := TMemoryStream.Create;
+  Original := TRhemButton.Create(nil);
+  Restored := nil;
+  try
+    Original.Name := 'SaveButton'; Original.Caption := 'Save';
+    Original.IconName := 'save'; Original.Kind := bkDanger;
+    Stream.WriteComponent(Original); Stream.Position := 0;
+    Restored := Stream.ReadComponent(nil) as TRhemButton;
+    Assert.AreEqual(Original.Caption, Restored.Caption);
+    Assert.AreEqual(Original.IconName, Restored.IconName);
+    Assert.AreEqual(Ord(Original.Kind), Ord(Restored.Kind));
+  finally Restored.Free; Original.Free; Stream.Free; end;
 end;
 
 initialization

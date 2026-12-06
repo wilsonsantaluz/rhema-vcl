@@ -1,0 +1,6 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <ItemGroup><Projects Include="RhemaVCLR.dproj"/><Projects Include="RhemaVCLD.dproj"><Dependencies>RhemaVCLR.dproj</Dependencies></Projects></ItemGroup>
+ <Target Name="Build"><MSBuild Projects="@(Projects)" Targets="Build" BuildInParallel="false"/></Target>
+ <Target Name="Clean"><MSBuild Projects="@(Projects)" Targets="Clean"/></Target>
+ <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

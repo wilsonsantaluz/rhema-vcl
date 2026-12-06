@@ -1,0 +1,22 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{619B751D-8EDA-4E3C-B3AF-1C3345169F3D}</ProjectGuid>
+    <ProjectVersion>20.3</ProjectVersion><FrameworkType>VCL</FrameworkType>
+    <MainSource>RhemaVCL.Tests.dpr</MainSource><AppType>Console</AppType>
+    <Config Condition="'$(Config)'==''">Release</Config>
+    <Platform Condition="'$(Platform)'==''">Win32</Platform>
+    <Base>true</Base><TargetedPlatforms>1</TargetedPlatforms>
+    <DCC_Namespace>System;System.Win;Winapi;Vcl;Vcl.Imaging;Data;Xml</DCC_Namespace>
+    <DCC_UnitSearchPath>..\source;..\build\Win32\dcu;..\build\Win32\dcp;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+    <DCC_DcuOutput>..\build\Win32\dcu</DCC_DcuOutput>
+    <DCC_BplOutput>..\build\Win32\bpl</DCC_BplOutput>
+    <DCC_DcpOutput>..\build\Win32\dcp</DCC_DcpOutput>
+    <DCC_ExeOutput>..\build\Win32\bin</DCC_ExeOutput>
+    <DCC_DebugInformation>0</DCC_DebugInformation>
+    <DCC_UsePackage>rtl;vcl;vclx;vclwinx;vclimg;VirtualTreesR;RhemaVCLR</DCC_UsePackage>
+  </PropertyGroup>
+  <ItemGroup><DelphiCompile Include="$(MainSource)"><MainSource>MainSource</MainSource></DelphiCompile>
+    <BuildConfiguration Include="Release"><Key>Base</Key></BuildConfiguration>
+  </ItemGroup>
+  <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" />
+</Project>
