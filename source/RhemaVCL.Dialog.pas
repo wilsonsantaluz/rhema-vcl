@@ -1,4 +1,4 @@
-unit RhemaVCL.Dialog;
+﻿unit RhemaVCL.Dialog;
 
 // Diálogo modal reutilizável do produto (substitui MessageDlg/InputQuery/ShowMessage).
 // Composição Rhema: card, ícone semântico, título, mensagem, entrada opcional e barra de

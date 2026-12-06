@@ -4,7 +4,7 @@
 
 Theme-aware Delphi 13 VCL component library, extracted from the UI infrastructure of a real desktop application. Includes designer-ready published controls, runtime/design-time packages, Virtual TreeView data grid, theme tokens, image picker, and component gallery.
 
-> **Pre-release / source preview:** The Delphi packages and installer have not yet been compiled or tested in this extracted repository. Do not treat this branch as a verified binary release.
+> **0.1.0 source candidate:** Delphi 13 Win32 package compilation and automated validation are recorded in [validation](docs/validation.md). IDE registration, palette placement, a fresh VCL application and uninstall were verified in an isolated IDE profile. The primary profile and other Delphi editions are outside that verification. No binary release is published.
 
 ## Available components
 
@@ -29,15 +29,15 @@ Theme-aware Delphi 13 VCL component library, extracted from the UI infrastructur
 - [Virtual TreeView v8.5](https://github.com/JAM-Software/Virtual-TreeView), external package and separate MPL/LGPL licensing.
 - No database, Firebird, Horse or restaurant application code is needed.
 
-## Installation (preview)
+## Installation
 
 ```powershell
 git clone https://github.com/wilsonsantaluz/rhema-vcl.git
 cd rhema-vcl
-powershell -ExecutionPolicy Bypass -File scripts/install.ps1 -InstallIde
+powershell -ExecutionPolicy Bypass -File scripts/install.ps1 -InstallIde -IdeProfile RhemaVCLValidation
 ```
 
-The script is provisional and requires an installed Delphi 13 toolchain; it obtains a pinned Virtual TreeView version and builds/registers packages. Close the IDE before running it. Read [installation details](docs/installation.md). Do not claim validated IDE installation until a clean Delphi run passes.
+The script detects Delphi 13, obtains pinned Virtual TreeView sources and builds locally. IDE registration is optional and refuses conflicting existing packages. Close the IDE before registration. Read [installation and uninstall details](docs/installation.md).
 
 ## Delphi example
 
@@ -69,15 +69,28 @@ end;
 
 ## Themes
 
-Use the Delphi `TStyleManager` to select an installed light/dark style. Controls calculate colors through `TRhemTheme.Tokens`. The initial reference palette is fixed; an end-user custom palette editor is not yet available.
+`TRhemTheme.Configure(tmDark, rpOceanBlue)` switches existing controls at runtime. Light, dark, active VCL Style, six reference palettes and complete custom tokens are supported. See [themes](docs/theming.md).
 
 The original binary icon resource is included byte-for-byte; regeneration is optional.
+
+## Interactive gallery and validation
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Target Demo -Run
+python scripts/validate.py fast
+python scripts/validate.py full
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/uninstall.ps1 -IdeProfile RhemaVCLValidation
+```
+
+The demo is authored in PAS/DFM and demonstrates controls plus client/server grid behavior with fictional data. [Real light/dark screenshots](docs/screenshots) are captured from the running VCL window; capture is separate from fast validation. [Component examples](docs/examples.md), [architecture](docs/architecture.md), and [validation scope and limitations](docs/validation.md).
 
 ## Layout
 
 - `source/` reusable Pascal VCL units and paired Dialog DFM
 - `packages/` runtime (`RhemaVCLR`) and design-time (`RhemaVCLD`) packages
-- `samples/ComponentGallery/` original gallery adapted for the new namespace
+- `samples/ComponentGallery/` original capture utility
+- `samples/InteractiveGallery/` designer-authored interactive demo and controller
 - `tests/` DUnitX component tests
 - `scripts/` build/install and icon generation
 - `docs/` component, theme and installation guidance

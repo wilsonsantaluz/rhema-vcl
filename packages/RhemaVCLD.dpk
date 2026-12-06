@@ -1,7 +1,7 @@
-package RhemaVCLD;
+﻿package RhemaVCLD;
 
 // Pacote de design-time: registra os componentes na paleta "Rhema VCL"
-// e o editor de nomes de ícone. Instalado por scripts\prepare-components.ps1 -InstallIde.
+// e o editor de nomes de ícone. Instalado por scripts\install.ps1 -InstallIde.
 
 {$ALIGN 8}
 {$ASSERTIONS ON}

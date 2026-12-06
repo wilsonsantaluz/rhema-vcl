@@ -1,4 +1,4 @@
-unit RhemaVCL.Controls;
+﻿unit RhemaVCL.Controls;
 
 // Componentes visuais reutilizáveis do Rhema VCL (pacote RhemaVCLR).
 // Todos são colocados e configurados no Form Designer (propriedades publicadas e

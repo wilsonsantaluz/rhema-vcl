@@ -1,4 +1,4 @@
-unit RhemaVCL.Theme;
+﻿unit RhemaVCL.Theme;
 
 // Design tokens do Rhema VCL para os componentes visuais (pacote RhemaVCLR).
 //
@@ -26,6 +26,8 @@ const
 
 type
   TRhemTone = (rtNeutral, rtSuccess, rtWarning, rtDanger, rtInfo, rtAccent);
+  TRhemThemeMode = (tmVclStyle, tmLight, tmDark);
+  TRhemPalette = (rpRhemaTeal, rpSageGreen, rpOceanBlue, rpGraphite, rpBurgundy, rpNeutral);
 
   TRhemTokens = record
     Dark: Boolean;
@@ -76,11 +78,20 @@ type
     class var FTokens: TRhemTokens;
     class var FStyleName: string;
     class var FValid: Boolean;
+    class var FMode: TRhemThemeMode;
+    class var FPalette: TRhemPalette;
+    class var FCustom: Boolean;
+    class var FCustomTokens: TRhemTokens;
     class function BuildTokens: TRhemTokens; static;
+    class procedure NotifyControls; static;
   public
     // Tokens do estilo ativo (recalculados automaticamente quando o estilo muda).
     class function Tokens: TRhemTokens; static;
     class procedure Invalidate; static;
+    // Call on the VCL main thread. Persistence belongs to the consuming application.
+    class procedure Configure(const AMode: TRhemThemeMode; const APalette: TRhemPalette); static;
+    class procedure ApplyCustom(const ATokens: TRhemTokens); static;
+    class function PaletteTokens(const APalette: TRhemPalette; const ADark: Boolean): TRhemTokens; static;
     class function IsProductStyle(const AStyleName: string): Boolean; static;
     class function ProductTokens(const ADark: Boolean): TRhemTokens; static;
     class function Scale(const AControl: TControl; const AValue: Integer): Integer; static;
@@ -282,6 +293,9 @@ var
   Window, Face, WindowText, Highlight: TColor;
   Dark: Boolean;
 begin
+  if FCustom then Exit(FCustomTokens);
+  if FMode <> tmVclStyle then
+    Exit(PaletteTokens(FPalette, FMode = tmDark));
   Style := StyleServices;
   Window := ColorToRGB(Style.GetSystemColor(clWindow));
   Dark := RhemLuminance(Window) < 0.5;
@@ -341,6 +355,60 @@ end;
 class procedure TRhemTheme.Invalidate;
 begin
   FValid := False;
+end;
+
+class procedure TRhemTheme.NotifyControls;
+var I: Integer;
+  procedure Notify(AControl: TControl);
+  var J: Integer;
+  begin
+    AControl.Perform(CM_STYLECHANGED, 0, 0);
+    AControl.Invalidate;
+    if AControl is TWinControl then
+      for J := 0 to TWinControl(AControl).ControlCount - 1 do
+        Notify(TWinControl(AControl).Controls[J]);
+  end;
+begin
+  // Broadcast reaches windowed and graphic children, including controls on hidden forms.
+  for I := 0 to Screen.FormCount - 1 do
+  begin
+    Notify(Screen.Forms[I]);
+  end;
+end;
+
+class procedure TRhemTheme.Configure(const AMode: TRhemThemeMode; const APalette: TRhemPalette);
+begin
+  FMode := AMode;
+  FPalette := APalette;
+  FCustom := False;
+  Invalidate;
+  NotifyControls;
+end;
+
+class procedure TRhemTheme.ApplyCustom(const ATokens: TRhemTokens);
+begin
+  FCustomTokens := ATokens;
+  FCustom := True;
+  Invalidate;
+  NotifyControls;
+end;
+
+class function TRhemTheme.PaletteTokens(const APalette: TRhemPalette;
+  const ADark: Boolean): TRhemTokens;
+const
+  Light: array[TRhemPalette] of Cardinal = ($0F766E, $526D4E, $1D4ED8, $475569, $9F2241, $525252);
+  Dark: array[TRhemPalette] of Cardinal = ($2DD4BF, $A3BE8C, $60A5FA, $CBD5E1, $FB7185, $D4D4D4);
+begin
+  Result := ProductTokens(ADark);
+  if ADark then Result.Accent := Hex(Dark[APalette])
+  else Result.Accent := Hex(Light[APalette]);
+  Result.AccentHover := RhemBlend(Result.Accent, Result.Text, 0.15);
+  Result.AccentPressed := RhemBlend(Result.Accent, Result.Text, 0.25);
+  Result.AccentText := RhemContrastText(Result.Accent);
+  Result.AccentSoft := RhemBlend(Result.Surface, Result.Accent, 0.16);
+  Result.Selection := RhemBlend(Result.Surface, Result.Accent, 0.16);
+  Result.FocusRing := Result.Accent;
+  Result.SidebarActive := Result.Accent;
 end;
 
 class function TRhemTheme.Scale(const AControl: TControl; const AValue: Integer): Integer;

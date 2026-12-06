@@ -12,3 +12,8 @@ __history/
 *.stat
 *.bak
 *.log
+
+# IDE-generated project metadata resources (runtime Icons.res is tracked).
+packages/*.res
+tests/*.res
+samples/**/*.res

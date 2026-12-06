@@ -1,4 +1,4 @@
-unit RhemaVCL.Register;
+﻿unit RhemaVCL.Register;
 
 // Registro dos componentes Rhema VCL na paleta do IDE (somente design-time).
 
@@ -7,6 +7,8 @@ interface
 procedure Register;
 
 implementation
+
+{$R '..\resources\RhemaVCL.Palette.dcr'}
 
 uses
   System.Classes, DesignIntf, DesignEditors, RhemaVCL.Theme, RhemaVCL.Controls,

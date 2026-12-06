@@ -1,4 +1,4 @@
-unit RhemaVCL.ImagePicker;
+﻿unit RhemaVCL.ImagePicker;
 
 // TRhemImagePicker: seleção, pré-visualização, troca e remoção de imagem com
 // placeholder, arrastar-e-soltar, validação de formato/tamanho e redimensionamento.

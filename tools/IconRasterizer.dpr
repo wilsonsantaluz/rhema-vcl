@@ -1,4 +1,4 @@
-program IconRasterizer;
+﻿program IconRasterizer;
 
 // Ferramenta de desenvolvimento: converte os SVG de build\icons\svg\<variante> em PNG
 // (24 e 48 px) usando o Skia que acompanha o Delphi. Os PNG são embutidos no .dfm do

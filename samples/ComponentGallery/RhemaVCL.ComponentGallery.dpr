@@ -1,4 +1,4 @@
-program RhemaVCL.ComponentGallery;
+﻿program RhemaVCL.ComponentGallery;
 
 {$APPTYPE CONSOLE}
 
