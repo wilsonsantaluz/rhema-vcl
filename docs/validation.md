@@ -42,4 +42,4 @@ The primary BDS profile already has RhemAliceFoodD and a shared VirtualTreesD. I
 
 The baseline installer was exercised before revision and wrote its build outputs to the public BPL/DCP directories. The revised installer uses checkout-local output directories for every build; subsequent installation, uninstall and acceptance work used the alternate profile. Existing registrations and food-system sources were preserved.
 
-No release/tag was published, no binaries were committed, and no source license was assigned. Ownership and runtime icon redistribution review still gate public distribution. Boss support and CE verification require their respective environments. Those limitations do not represent verified compatibility.
+No release/tag was published, no compiled executables or BPL/DCP build outputs were committed (runtime and design-time resources are tracked), and no source license was assigned. Ownership and runtime icon redistribution review still gate public distribution. Boss support and CE verification require their respective environments. Those limitations do not represent verified compatibility.
