@@ -5,5 +5,6 @@
   "description": "Theme-aware Delphi VCL component library",
   "homepage": "https://github.com/wilsonsantaluz/rhema-vcl",
   "author": "Wilson Luz",
-  "dependencies": {}
+  "dependencies": {},
+  "license": "MIT"
 }
